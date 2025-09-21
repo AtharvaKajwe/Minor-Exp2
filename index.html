@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FigmaClone - Sign In</title>
+    <link rel="stylesheet" href="global.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="logo">
+            <h1>FigmaClone</h1>
+            <p>Design, prototype, and collaborate</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="tab-button active" onclick="switchTab('login')">Sign In</button>
+            <button class="tab-button" onclick="switchTab('signup')">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form class="auth-form active" id="login-form">
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="forgot-password">
+                <a href="#" onclick="showForgotPassword()">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn" onclick="socialLogin('google')">
+                    🔵 Google
+                </button>
+                <button type="button" class="social-btn" onclick="socialLogin('github')">
+                    ⚫ GitHub
+                </button>
+            </div>
+        </form>
+
+        <!-- Signup Form -->
+        <form class="auth-form" id="signup-form">
+            <div class="form-group">
+                <label for="signup-name">Full Name</label>
+                <input type="text" id="signup-name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signup-email">Email</label>
+                <input type="email" id="signup-email" placeholder="Enter your email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input type="password" id="signup-password" placeholder="Create a password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="signup-confirm">Confirm Password</label>
+                <input type="password" id="signup-confirm" placeholder="Confirm your password" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Create Account</button>
+
+            <div class="divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-login">
+                <button type="button" class="social-btn" onclick="socialLogin('google')">
+                    🔵 Google
+                </button>
+                <button type="button" class="social-btn" onclick="socialLogin('github')">
+                    ⚫ GitHub
+                </button>
+            </div>
+
+            <div class="terms">
+                By creating an account, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Profile Page -->
+    <div class="profile-container" id="profile-page" style="display: none;">
+        <div class="profile-header">
+            <div class="profile-nav">
+                <div class="nav-left">
+                    <h2>FigmaClone</h2>
+                </div>
+                <div class="nav-right">
+                    <button class="nav-btn" onclick="showSettings()">Settings</button>
+                    <button class="nav-btn logout-btn" onclick="logout()">Sign Out</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-card">
+                <div class="profile-avatar-section">
+                    <img id="profile-avatar" src="" alt="Profile Avatar" class="profile-avatar">
+                    <button class="change-avatar-btn" onclick="changeAvatar()">Change Profile</button>
+                </div>
+                
+                <div class="profile-info">
+                    <h1 id="profile-name">User Name</h1>
+                    <p id="profile-email">user@example.com</p>
+                    <div class="profile-stats">
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Projects</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Designs</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">0</span>
+                            <span class="stat-label">Components</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-sections">
+                <div class="section">
+                    <h3>Recent Projects</h3>
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-thumbnail">
+                                <div class="placeholder-design">🎨</div>
+                            </div>
+                            <div class="project-info">
+                                <h4>Mobile App Design</h4>
+                                <p>Updated 2 days ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card">
+                            <div class="project-thumbnail">
+                                <div class="placeholder-design">🌐</div>
+                            </div>
+                            <div class="project-info">
+                                <h4>Website Redesign</h4>
+                                <p>Updated 1 week ago</p>
+                            </div>
+                        </div>
+                        
+                        <div class="project-card new-project" onclick="createNewProject()">
+                            <div class="new-project-content">
+                                <div class="plus-icon">+</div>
+                                <p>Create New Project</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Account Information</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Full Name</label>
+                            <div class="info-value">
+                                <span id="info-name">User Name</span>
+                                <button class="edit-btn" onclick="editInfo('name')">Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <label>Email Address</label>
+                            <div class="info-value">
+                                <span id="info-email">user@example.com</span>
+                                <button class="edit-btn" onclick="editInfo('email')">Edit</button>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <label>Member Since</label>
+                            <div class="info-value">
+                                <span id="info-join-date">January 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="info-item">
+                            <label>Password</label>
+                            <div class="info-value">
+                                <span>••••••••</span>
+                                <button class="edit-btn" onclick="changePassword()">Change</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="helper.js"></script>
+</body>
+</html>
